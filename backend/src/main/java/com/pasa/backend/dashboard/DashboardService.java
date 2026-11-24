@@ -22,7 +22,7 @@ public class DashboardService {
         this.accessGuard = accessGuard;
     }
 
-    // ── School dashboard ──────────────────────────────────────────────────
+    //School dashboard 
 
     public SchoolDashboardResponse schoolDashboard(UUID schoolId) {
         String today = LocalDate.now().toString();
