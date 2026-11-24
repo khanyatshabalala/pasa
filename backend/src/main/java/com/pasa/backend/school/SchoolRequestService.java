@@ -13,12 +13,16 @@ import java.util.UUID;
 public class SchoolRequestService {
 
     private final JdbcTemplate jdbc;
+    private final HCaptchaVerificationService captchaVerificationService;
 
-    public SchoolRequestService(JdbcTemplate jdbc) {
+    public SchoolRequestService(JdbcTemplate jdbc, HCaptchaVerificationService captchaVerificationService) {
         this.jdbc = jdbc;
+        this.captchaVerificationService = captchaVerificationService;
     }
 
     public SchoolRequestResponse submit(CreateSchoolRequestSubmission req) {
+        captchaVerificationService.verify(req.captchaToken());
+
         // Dedup: reject when a still-pending request already exists for the same
         // school + contact email (case-insensitive). Prevents accidental double-submits
         // and casual spam on this public endpoint.

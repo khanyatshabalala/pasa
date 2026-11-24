@@ -21,6 +21,10 @@ services:
         generateValue: true
       - key: CORS_ALLOWED_ORIGINS
         value: https://getpasa.netlify.app
+      - key: HCAPTCHA_SECRET
+        sync: false
+      - key: HCAPTCHA_ALLOWED_HOSTNAMES
+        value: getpasa.netlify.app
 
   - type: web
     name: pasa-khanya-web
@@ -31,6 +35,8 @@ services:
     envVars:
       - key: VITE_API_URL
         value: https://pasa-sraq.onrender.com
+      - key: VITE_HCAPTCHA_SITE_KEY
+        sync: false
     routes:
       - type: rewrite
         source: /*

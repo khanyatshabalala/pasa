@@ -16,5 +16,6 @@ public record CreateSchoolRequestSubmission(
     @NotBlank @Size(max = 50)  String contactRole,
     @NotBlank @Email @Size(max = 200) String contactEmail,
     @Size(max = 50)   String contactPhone,
-    @Size(max = 2000) String message
+    @Size(max = 2000) String message,
+    @NotBlank @Size(max = 10000) String captchaToken
 ) {}
