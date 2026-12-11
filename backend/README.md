@@ -86,7 +86,6 @@ src/main/java/com/pasa/backend/
 │   ├── GradeController.java
 │   ├── LearnerController.java
 │   ├── LinkRequestController.java
-│   ├── MarksController.java
 │   ├── NationalCalendarController.java
 │   ├── NotificationController.java
 │   ├── ProfileController.java
@@ -209,7 +208,6 @@ Base URL: `/api/v1`
 | GET | `/schools/{id}` | Public | Get school detail |
 | POST | `/schools` | super_admin | Create a new school |
 | PUT | `/schools/{id}` | super_admin, principal, school_admin | Update school (incl. admissions info) |
-| POST | `/schools/{id}/recalculate-performance` | super_admin | Recompute performance rankings |
 | GET | `/schools/{id}/report-cards` | teacher, principal, school_admin, super_admin | List report cards for the school |
 
 ### School Requests (`/api/v1/school-requests`)
@@ -296,14 +294,6 @@ Base URL: `/api/v1`
 | GET | `/` | Authenticated | Get attendance (optional `from`/`to`) |
 | POST | `/` | teacher, principal, school_admin, super_admin | Record attendance |
 | PUT | `/{id}` | teacher, principal, school_admin, super_admin | Update record |
-
-### Marks (`/api/v1/learners/{learnerId}/marks`)
-
-| Method | Path | Roles | Description |
-|---|---|---|---|
-| GET | `/` | Authenticated | Get marks (optional `term` filter) |
-| POST | `/` | teacher, principal, school_admin, super_admin | Record mark |
-| PUT | `/{id}` | teacher, principal, school_admin, super_admin | Update mark |
 
 ### Discipline (`/api/v1/learners/{learnerId}/discipline`)
 
@@ -413,8 +403,8 @@ Three sign-in endpoints enforce strict role boundaries:
 
 | Role | Can Do |
 |---|---|
-| `parent` | View own children, attendance, marks, discipline. Submit link requests and transfers. |
-| `teacher` | Everything a parent can see for their school's learners. Create calendar events, record attendance, marks, discipline. |
+| `parent` | View own children, report cards, attendance, discipline. Submit link requests and transfers. |
+| `teacher` | Everything a parent can see for their school's learners. Create calendar events, record attendance, manage report cards and discipline. |
 | `principal` | All teacher abilities + manage staff, approve link requests, manage classes, delete records, view audit log. |
 | `school_admin` | Same as principal (administrative peer). |
 | `super_admin` | Full access. Create/manage schools, districts, users, roles. Platform-wide administration. |

@@ -35,10 +35,6 @@ public final class SchoolMapper {
             school.getApplicationClose(),
             school.getAdmissionRequirements(),
             school.getApplicationContact(),
-            school.getPerformanceAvg(),
-            school.getPerformanceRankDistrict(),
-            school.getPerformanceRankProvince(),
-            school.getPerformanceRankNational(),
             school.getCreatedAt(),
             school.getUpdatedAt()
         );
@@ -50,7 +46,7 @@ public final class SchoolMapper {
         return school;
     }
 
-    /** Copy all mutable (non-performance) fields from the request onto the entity. */
+    /** Copy all mutable school fields from the request onto the entity. */
     public static void applyRequest(School school, CreateSchoolRequest req) {
         school.setName(req.name());
         school.setEmisNumber(req.emisNumber());

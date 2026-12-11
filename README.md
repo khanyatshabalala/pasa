@@ -147,7 +147,7 @@ web/src/
 │   ├── exams/
 │   ├── learners/
 │   ├── link-requests/
-│   ├── marks/
+│   ├── report-cards/
 │   ├── notifications/
 │   ├── profile/
 │   ├── schools/
@@ -195,7 +195,7 @@ controller/ → service/ → repository/ → entity
 | ProfileController | `/api/v1/profile` | `GET /`, `PUT /`, `POST /change-password` |
 | AdminController | `/api/v1/admin` | `GET /stats`, `GET/POST/PUT/DELETE /districts`, `GET /users`, `POST /users/{id}/roles`, `DELETE /users/{id}/roles/{roleId}` |
 | DashboardController | `/api/v1` | `GET /schools/{id}/dashboard`, `GET /parents/dashboard` |
-| SchoolController | `/api/v1/schools` | `GET /`, `GET /{id}`, `POST /`, `PUT /{id}`, `POST /{id}/recalculate-performance`, `GET /{id}/report-cards` |
+| SchoolController | `/api/v1/schools` | `GET /`, `GET /{id}`, `POST /`, `PUT /{id}`, `GET /{id}/report-cards` |
 | DistrictController | `/api/v1/districts` | `GET /` (authenticated, optional `?province=`) |
 | SchoolRequestController | `/api/v1/school-requests` | `POST /` (public), `GET /` (super-admin), `PATCH /{id}` |
 | LearnerController | `/api/v1` | `GET /children`, `GET /schools/{id}/learners`, `GET /learners/{id}`, `POST /schools/{id}/learners`, `PUT /learners/{id}` |
@@ -204,7 +204,6 @@ controller/ → service/ → repository/ → entity
 | ClassController | `/api/v1/schools/{id}/classes` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
 | StaffController | `/api/v1/schools/{id}/staff` | `GET`, `POST`, `POST /invite`, `PUT /{id}`, `DELETE /{id}` |
 | AttendanceController | `/api/v1/learners/{id}/attendance` | `GET`, `POST`, `PUT /{id}` |
-| MarksController | `/api/v1/learners/{id}/marks` | `GET`, `POST`, `PUT /{id}` |
 | DisciplineController | `/api/v1/learners/{id}/discipline` | `GET`, `POST`, `DELETE /{id}` |
 | NotificationController | `/api/v1/notifications` | `GET`, `GET /unread-count`, `PATCH /{id}/read`, `POST /read-all` |
 | LinkRequestController | `/api/v1/link-requests` | `GET /mine`, `POST /`, `GET /schools/{id}/link-requests`, `POST /{id}/approve`, `POST /{id}/reject` |

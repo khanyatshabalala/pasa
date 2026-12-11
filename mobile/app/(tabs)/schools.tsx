@@ -26,9 +26,6 @@ type School = {
   application_close: string | null;
   admission_requirements: string | null;
   application_contact: string | null;
-  performance_avg: number | null;
-  performance_rank_province: number | null;
-  performance_rank_district: number | null;
   learner_count: number | null;
   fees_annual: number | null;
   districts: { name: string } | null;
@@ -67,10 +64,8 @@ export default function SchoolsScreen() {
       .select(
         "id,name,district,province,phase,school_type,city,grade_from,grade_to," +
         "application_open,application_close,admission_requirements,application_contact," +
-        "performance_avg,performance_rank_province,performance_rank_district," +
         "learner_count,fees_annual,districts(name)"
       )
-      .order("performance_avg", { ascending: false, nullsFirst: false })
       .limit(100);
     if (province)   q = q.eq("province", province);
     if (districtId) q = q.eq("district_id", districtId);
@@ -148,13 +143,7 @@ export default function SchoolsScreen() {
                   style={[s.card, selected?.id === sc.id && s.cardSelected]}
                   onPress={() => setSelected(selected?.id === sc.id ? null : sc)}
                 >
-                  <View style={s.cardRow}>
-                    {sc.performance_rank_province && (
-                      <View style={[s.rankBadge, sc.performance_rank_province <= 3 && s.rankBadgeTop]}>
-                        <Text style={s.rankText}>#{sc.performance_rank_province}</Text>
-                      </View>
-                    )}
-                    <View style={{ flex: 1 }}>
+                  <View style={s.cardRow}><View style={{ flex: 1 }}>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                         <Text style={s.schoolName}>{sc.name}</Text>
                         {open && (
@@ -171,11 +160,7 @@ export default function SchoolsScreen() {
                           Grade {gradeLabel(sc.grade_from)}–{gradeLabel(sc.grade_to)} · {sc.phase}
                         </Text>
                       )}
-                    </View>
-                    {sc.performance_avg !== null && (
-                      <Text style={s.avg}>{sc.performance_avg}%</Text>
-                    )}
-                  </View>
+                    </View></View>
 
                   {/* Expanded details */}
                   {selected?.id === sc.id && (
@@ -294,12 +279,8 @@ const s = StyleSheet.create({
   card:               { backgroundColor: "#1e293b", borderRadius: 12, padding: 14 },
   cardSelected:       { borderWidth: 1, borderColor: "#38bdf8" },
   cardRow:            { flexDirection: "row", alignItems: "flex-start", gap: 10 },
-  rankBadge:          { width: 34, height: 34, borderRadius: 8, backgroundColor: "#1e293b", borderWidth: 1, borderColor: "#334155", alignItems: "center", justifyContent: "center" },
-  rankBadgeTop:       { backgroundColor: "#38bdf820", borderColor: "#38bdf8" },
-  rankText:           { color: "#94a3b8", fontSize: 12, fontWeight: "700" },
   schoolName:         { color: "#f1f5f9", fontWeight: "700", fontSize: 14 },
   schoolSub:          { color: "#64748b", fontSize: 12, marginTop: 2 },
-  avg:                { color: "#38bdf8", fontWeight: "700", fontSize: 14 },
   openBadge:          { backgroundColor: "#22c55e20", borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
   openBadgeText:      { color: "#22c55e", fontSize: 10, fontWeight: "700" },
   expanded:           { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: "#334155", gap: 6 },

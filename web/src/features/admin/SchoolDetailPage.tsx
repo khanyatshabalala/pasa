@@ -11,7 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { ArrowLeft, Loader2, Trophy, GraduationCap } from "lucide-react";
+import { ArrowLeft, Loader2, GraduationCap } from "lucide-react";
 import { Route } from "@/routes/admin.schools.$schoolId";
 
 const PHASE_LABELS: Record<string, string> = {
@@ -100,7 +100,6 @@ export function SchoolDetailPage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [savingDetails, setSavingDetails] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [recalculating, setRecalculating] = useState(false);
   const [savingPhase, setSavingPhase] = useState(false);
   const [phase, setPhase] = useState<string>("");
 
@@ -234,19 +233,6 @@ export function SchoolDetailPage() {
       toast.error(err instanceof ApiError ? err.message : "Something went wrong. Please try again.");
     } finally {
       setSaving(false);
-    }
-  };
-
-  const onRecalculate = async () => {
-    setRecalculating(true);
-    try {
-      await api.post(`/api/v1/schools/${schoolId}/recalculate-performance`);
-      toast.success("Performance rankings updated");
-      loadSchool();
-    } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : "Something went wrong. Please try again.");
-    } finally {
-      setRecalculating(false);
     }
   };
 
@@ -424,44 +410,6 @@ export function SchoolDetailPage() {
             </p>
           </div>
         </div>
-      </Card>
-
-      {/* ── Performance summary ── */}
-      <Card className="p-5 mb-6">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="font-semibold flex items-center gap-2">
-            <Trophy className="size-4 text-accent" /> Performance
-          </h2>
-          <Button size="sm" variant="outline" onClick={onRecalculate} disabled={recalculating}>
-            {recalculating && <Loader2 className="size-3.5 animate-spin mr-1.5" />}
-            Recalculate
-          </Button>
-        </div>
-        <div className="grid grid-cols-3 gap-4 text-center">
-          <div>
-            <div className="text-2xl font-bold text-accent">
-              {school.performanceAvg != null ? `${school.performanceAvg}%` : "—"}
-            </div>
-            <div className="text-xs text-muted-foreground mt-0.5">Avg mark</div>
-          </div>
-          <div>
-            <div className="text-2xl font-bold">
-              {school.performanceRankDistrict != null ? `#${school.performanceRankDistrict}` : "—"}
-            </div>
-            <div className="text-xs text-muted-foreground mt-0.5">District rank</div>
-          </div>
-          <div>
-            <div className="text-2xl font-bold">
-              {school.performanceRankProvince != null ? `#${school.performanceRankProvince}` : "—"}
-            </div>
-            <div className="text-xs text-muted-foreground mt-0.5">Province rank</div>
-          </div>
-        </div>
-        {school.performanceRankNational != null && (
-          <div className="mt-3 text-center">
-            <Badge variant="secondary">National rank: #{school.performanceRankNational}</Badge>
-          </div>
-        )}
       </Card>
 
       {/* ── Admissions info ── */}

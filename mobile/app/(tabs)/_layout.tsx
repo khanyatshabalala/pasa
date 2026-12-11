@@ -11,7 +11,7 @@ type Tab = {
   iconFocused: IoniconsName;
 };
 
-// Parent: Home · Calendar · Alerts · Profile  (+ hidden: children, report-cards, schools, upgrade, attendance, marks)
+// Parent: Home · Calendar · Alerts · Profile  (+ hidden: children, report cards, schools, upgrade, attendance)
 const parentTabs: Tab[] = [
   { name: 'index',      title: 'Home',          icon: 'home-outline',          iconFocused: 'home' },
   { name: 'calendar',   title: 'Calendar',      icon: 'calendar-outline',      iconFocused: 'calendar' },

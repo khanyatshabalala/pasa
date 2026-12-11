@@ -269,9 +269,9 @@ export function ChildrenPage() {
                       </div>
                       <div className="mt-4 flex gap-2 flex-wrap">
                         <Button asChild size="sm" variant="outline" className="text-xs h-7">
-                          <Link to="/app/marks">
+                          <Link to="/app/report-cards">
                             <BookOpen className="size-3 mr-1" />
-                            Reports
+                            Report cards
                           </Link>
                         </Button>
                         <Button asChild size="sm" variant="outline" className="text-xs h-7">

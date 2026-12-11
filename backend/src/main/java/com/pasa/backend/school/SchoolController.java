@@ -60,10 +60,4 @@ public class SchoolController {
         return reportCardService.listBySchool(schoolId);
     }
 
-    @PostMapping("/{id}/recalculate-performance")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
-    public ResponseEntity<Void> recalculatePerformance(@PathVariable UUID id) {
-        schoolService.recalculatePerformance(id);
-        return ResponseEntity.noContent().build();
-    }
 }

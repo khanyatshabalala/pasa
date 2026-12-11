@@ -35,8 +35,8 @@ import { Route as AppDisciplineSchoolRouteImport } from './routes/app.discipline
 import { Route as AppExamTimetableRouteImport } from './routes/app.exam-timetable'
 import { Route as AppLearnersRouteImport } from './routes/app.learners'
 import { Route as AppLinkRequestsRouteImport } from './routes/app.link-requests'
-import { Route as AppMarksRouteImport } from './routes/app.marks'
-import { Route as AppMarksCaptureRouteImport } from './routes/app.marks-capture'
+import { Route as AppReportCardsRouteImport } from './routes/app.report-cards'
+import { Route as AppReportCardsUploadRouteImport } from './routes/app.report-cards-upload'
 import { Route as AppProfileRouteImport } from './routes/app.profile'
 import { Route as AppStaffRouteImport } from './routes/app.staff'
 import { Route as AppTransfersRouteImport } from './routes/app.transfers'
@@ -177,14 +177,14 @@ const AppLinkRequestsRoute = AppLinkRequestsRouteImport.update({
   path: '/link-requests',
   getParentRoute: () => AppRoute,
 } as any)
-const AppMarksRoute = AppMarksRouteImport.update({
-  id: '/marks',
-  path: '/marks',
+const AppReportCardsRoute = AppReportCardsRouteImport.update({
+  id: '/report-cards',
+  path: '/report-cards',
   getParentRoute: () => AppRoute,
 } as any)
-const AppMarksCaptureRoute = AppMarksCaptureRouteImport.update({
-  id: '/marks-capture',
-  path: '/marks-capture',
+const AppReportCardsUploadRoute = AppReportCardsUploadRouteImport.update({
+  id: '/report-cards-upload',
+  path: '/report-cards-upload',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProfileRoute = AppProfileRouteImport.update({
@@ -258,8 +258,8 @@ export interface FileRoutesByFullPath {
   '/app/exam-timetable': typeof AppExamTimetableRoute
   '/app/learners': typeof AppLearnersRoute
   '/app/link-requests': typeof AppLinkRequestsRoute
-  '/app/marks': typeof AppMarksRoute
-  '/app/marks-capture': typeof AppMarksCaptureRoute
+  '/app/report-cards': typeof AppReportCardsRoute
+  '/app/report-cards-upload': typeof AppReportCardsUploadRoute
   '/app/profile': typeof AppProfileRoute
   '/app/staff': typeof AppStaffRoute
   '/app/transfers': typeof AppTransfersRoute
@@ -295,8 +295,8 @@ export interface FileRoutesByTo {
   '/app/exam-timetable': typeof AppExamTimetableRoute
   '/app/learners': typeof AppLearnersRoute
   '/app/link-requests': typeof AppLinkRequestsRoute
-  '/app/marks': typeof AppMarksRoute
-  '/app/marks-capture': typeof AppMarksCaptureRoute
+  '/app/report-cards': typeof AppReportCardsRoute
+  '/app/report-cards-upload': typeof AppReportCardsUploadRoute
   '/app/profile': typeof AppProfileRoute
   '/app/staff': typeof AppStaffRoute
   '/app/transfers': typeof AppTransfersRoute
@@ -335,8 +335,8 @@ export interface FileRoutesById {
   '/app/exam-timetable': typeof AppExamTimetableRoute
   '/app/learners': typeof AppLearnersRoute
   '/app/link-requests': typeof AppLinkRequestsRoute
-  '/app/marks': typeof AppMarksRoute
-  '/app/marks-capture': typeof AppMarksCaptureRoute
+  '/app/report-cards': typeof AppReportCardsRoute
+  '/app/report-cards-upload': typeof AppReportCardsUploadRoute
   '/app/profile': typeof AppProfileRoute
   '/app/staff': typeof AppStaffRoute
   '/app/transfers': typeof AppTransfersRoute
@@ -376,8 +376,8 @@ export interface FileRouteTypes {
     | '/app/exam-timetable'
     | '/app/learners'
     | '/app/link-requests'
-    | '/app/marks'
-    | '/app/marks-capture'
+    | '/app/report-cards'
+    | '/app/report-cards-upload'
     | '/app/profile'
     | '/app/staff'
     | '/app/transfers'
@@ -413,8 +413,8 @@ export interface FileRouteTypes {
     | '/app/exam-timetable'
     | '/app/learners'
     | '/app/link-requests'
-    | '/app/marks'
-    | '/app/marks-capture'
+    | '/app/report-cards'
+    | '/app/report-cards-upload'
     | '/app/profile'
     | '/app/staff'
     | '/app/transfers'
@@ -452,8 +452,8 @@ export interface FileRouteTypes {
     | '/app/exam-timetable'
     | '/app/learners'
     | '/app/link-requests'
-    | '/app/marks'
-    | '/app/marks-capture'
+    | '/app/report-cards'
+    | '/app/report-cards-upload'
     | '/app/profile'
     | '/app/staff'
     | '/app/transfers'
@@ -663,18 +663,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLinkRequestsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/marks': {
-      id: '/app/marks'
-      path: '/marks'
-      fullPath: '/app/marks'
-      preLoaderRoute: typeof AppMarksRouteImport
+    '/app/report-cards': {
+      id: '/app/report-cards'
+      path: '/report-cards'
+      fullPath: '/app/report-cards'
+      preLoaderRoute: typeof AppReportCardsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/marks-capture': {
-      id: '/app/marks-capture'
-      path: '/marks-capture'
-      fullPath: '/app/marks-capture'
-      preLoaderRoute: typeof AppMarksCaptureRouteImport
+    '/app/report-cards-upload': {
+      id: '/app/report-cards-upload'
+      path: '/report-cards-upload'
+      fullPath: '/app/report-cards-upload'
+      preLoaderRoute: typeof AppReportCardsUploadRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/profile': {
@@ -787,8 +787,8 @@ interface AppRouteChildren {
   AppExamTimetableRoute: typeof AppExamTimetableRoute
   AppLearnersRoute: typeof AppLearnersRoute
   AppLinkRequestsRoute: typeof AppLinkRequestsRoute
-  AppMarksRoute: typeof AppMarksRoute
-  AppMarksCaptureRoute: typeof AppMarksCaptureRoute
+  AppReportCardsRoute: typeof AppReportCardsRoute
+  AppReportCardsUploadRoute: typeof AppReportCardsUploadRoute
   AppProfileRoute: typeof AppProfileRoute
   AppStaffRoute: typeof AppStaffRoute
   AppTransfersRoute: typeof AppTransfersRoute
@@ -811,8 +811,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppExamTimetableRoute: AppExamTimetableRoute,
   AppLearnersRoute: AppLearnersRoute,
   AppLinkRequestsRoute: AppLinkRequestsRoute,
-  AppMarksRoute: AppMarksRoute,
-  AppMarksCaptureRoute: AppMarksCaptureRoute,
+  AppReportCardsRoute: AppReportCardsRoute,
+  AppReportCardsUploadRoute: AppReportCardsUploadRoute,
   AppProfileRoute: AppProfileRoute,
   AppStaffRoute: AppStaffRoute,
   AppTransfersRoute: AppTransfersRoute,

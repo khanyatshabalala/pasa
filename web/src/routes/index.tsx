@@ -76,7 +76,7 @@ function Landing() {
           <Feature icon={Bell} title="Direct notifications" body="Important updates go straight to parents — no more relying on learners to pass on information." />
           <Feature icon={Shield} title="Conduct visibility" body="Discipline and conduct records are communicated directly to the verified parent, transparently." />
           <Feature icon={GraduationCap} title="Exam & test schedules" body="Examination timetables, class tests and extra classes published by teachers — parents can verify." />
-          <Feature icon={BookOpen} title="Academic documents" body="Report cards and marks accessible to parents directly from the school." />
+          <Feature icon={BookOpen} title="Academic documents" body="Report cards shared by schools and accessible to parents." />
           <Feature icon={Users} title="Verified parent links" body="Schools approve each parent-learner link, keeping the school as the source of truth." />
           <Feature icon={TrendingUp} title="Transfers" body="Request and approve learner transfers with a full audit trail." />
         </div>

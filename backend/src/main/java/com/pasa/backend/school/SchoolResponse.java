@@ -36,10 +36,6 @@ public record SchoolResponse(
     LocalDate applicationClose,
     String admissionRequirements,
     String applicationContact,
-    BigDecimal performanceAvg,
-    Integer performanceRankDistrict,
-    Integer performanceRankProvince,
-    Integer performanceRankNational,
     OffsetDateTime createdAt,
     OffsetDateTime updatedAt
 ) {}

@@ -5,7 +5,6 @@ import com.pasa.backend.domain.enums.SchoolPhase;
 import com.pasa.backend.repository.SchoolRepository;
 import com.pasa.backend.security.SchoolAccessGuard;
 import org.springframework.http.HttpStatus;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -16,12 +15,10 @@ import java.util.UUID;
 public class SchoolService {
 
     private final SchoolRepository schoolRepo;
-    private final JdbcTemplate jdbc;
     private final SchoolAccessGuard schoolAccessGuard;
 
-    public SchoolService(SchoolRepository schoolRepo, JdbcTemplate jdbc, SchoolAccessGuard schoolAccessGuard) {
+    public SchoolService(SchoolRepository schoolRepo, SchoolAccessGuard schoolAccessGuard) {
         this.schoolRepo = schoolRepo;
-        this.jdbc = jdbc;
         this.schoolAccessGuard = schoolAccessGuard;
     }
 
@@ -72,13 +69,6 @@ public class SchoolService {
         }
         SchoolMapper.applyRequest(existing, req);
         return SchoolMapper.toResponse(schoolRepo.save(existing));
-    }
-
-    public void recalculatePerformance(UUID id) {
-        if (!schoolRepo.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "School not found");
-        }
-        jdbc.update("SELECT public.recalculate_school_performance(?::uuid)", id);
     }
 
     private void validate(CreateSchoolRequest req) {

@@ -170,10 +170,6 @@ export interface SchoolResponse {
   applicationClose: string | null;
   admissionRequirements: string | null;
   applicationContact: string | null;
-  performanceAvg: number | null;
-  performanceRankDistrict: number | null;
-  performanceRankProvince: number | null;
-  performanceRankNational: number | null;
   createdAt: string | null;
   updatedAt: string | null;
 }

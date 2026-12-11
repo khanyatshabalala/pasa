@@ -10,7 +10,6 @@ export default function AdminIndex() {
     { label: 'Districts', route: '/admin/districts' },
     { label: 'Users', route: '/admin/users' },
     { label: 'Admissions', route: '/admin/admissions' },
-    { label: 'Marks & report cards', route: '/admin/marks' },
     { label: 'Audit', route: '/admin/audit' },
   ];
 

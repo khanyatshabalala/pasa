@@ -27,7 +27,7 @@ const parentPrimary: NavItem[] = [
 ];
 const parentMore: NavItem[] = [
   { to: "/app/children",   title: "Children",    icon: Users },
-  { to: "/app/marks",      title: "Report cards", icon: BookOpen },
+  { to: "/app/report-cards",      title: "Report cards", icon: BookOpen },
   { to: "/app/attendance", title: "Attendance",  icon: ClipboardList },
   { to: "/app/profile",    title: "Profile",     icon: Settings },
 ];
@@ -40,7 +40,7 @@ const schoolPrimary: NavItem[] = [
 ];
 const schoolMore: NavItem[] = [
   { to: "/app/exam-timetable",     title: "Exams",      icon: ClipboardCheck },
-  { to: "/app/marks-capture",      title: "Reports",    icon: BookOpen },
+  { to: "/app/report-cards-upload",      title: "Reports",    icon: BookOpen },
   { to: "/app/attendance-capture", title: "Attendance", icon: ClipboardList },
   { to: "/app/classes",            title: "Classes",    icon: LayoutList },
   { to: "/app/transfers",          title: "Transfers",  icon: ArrowLeftRight },
