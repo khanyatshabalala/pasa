@@ -64,7 +64,7 @@ export default function SchoolsScreen() {
       .select(
         "id,name,district,province,phase,school_type,city,grade_from,grade_to," +
         "application_open,application_close,admission_requirements,application_contact," +
-                "learner_count,fees_annual,districts(name)"
+        "learner_count,fees_annual,districts(name)"
       )
       .limit(100);
     if (province)   q = q.eq("province", province);
@@ -279,12 +279,8 @@ const s = StyleSheet.create({
   card:               { backgroundColor: "#1e293b", borderRadius: 12, padding: 14 },
   cardSelected:       { borderWidth: 1, borderColor: "#38bdf8" },
   cardRow:            { flexDirection: "row", alignItems: "flex-start", gap: 10 },
-  rankBadge:          { width: 34, height: 34, borderRadius: 8, backgroundColor: "#1e293b", borderWidth: 1, borderColor: "#334155", alignItems: "center", justifyContent: "center" },
-  rankBadgeTop:       { backgroundColor: "#38bdf820", borderColor: "#38bdf8" },
-  rankText:           { color: "#94a3b8", fontSize: 12, fontWeight: "700" },
   schoolName:         { color: "#f1f5f9", fontWeight: "700", fontSize: 14 },
   schoolSub:          { color: "#64748b", fontSize: 12, marginTop: 2 },
-  avg:                { color: "#38bdf8", fontWeight: "700", fontSize: 14 },
   openBadge:          { backgroundColor: "#22c55e20", borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
   openBadgeText:      { color: "#22c55e", fontSize: 10, fontWeight: "700" },
   expanded:           { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: "#334155", gap: 6 },
