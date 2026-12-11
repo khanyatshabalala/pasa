@@ -12,6 +12,12 @@ ALTER TABLE public.schools
   DROP COLUMN IF EXISTS performance_rank_national;
 
 DROP TABLE IF EXISTS public.marks;
+DROP TABLE IF EXISTS public.subjects;
+
+-- Retarget existing report-card alerts created by the retired notification category.
+UPDATE public.notifications
+SET category = 'report_card', link = '/app/report-cards'
+WHERE category = 'marks' OR link = '/app/marks';
 
 -- Keep report-card upload notifications, using the report-card category and route.
 CREATE OR REPLACE FUNCTION public.trg_report_card_notify()
