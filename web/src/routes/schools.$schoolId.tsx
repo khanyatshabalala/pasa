@@ -65,7 +65,7 @@ function SchoolDetail() {
           </Card>
           <Card className="p-6 bg-primary text-primary-foreground border-0">
             <h3 className="font-semibold mb-1">Are you a parent here?</h3>
-            <p className="text-sm text-primary-foreground/70 mb-4">Connect to your child's account to see marks, attendance and notices.</p>
+            <p className="text-sm text-primary-foreground/70 mb-4">Connect to your child's account to see report cards, attendance and school updates.</p>
             <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/auth">Get started</Link></Button>
           </Card>
         </div>

@@ -59,7 +59,7 @@ src/
 │   ├── exams/
 │   ├── learners/
 │   ├── link-requests/
-│   ├── marks/
+│   ├── report-cards/
 │   ├── notifications/
 │   ├── profile/
 │   ├── schools/
@@ -111,8 +111,8 @@ routes/
 ├── app.exam-timetable.tsx      # Exam timetable
 ├── app.attendance.tsx          # Attendance (parent view)
 ├── app.attendance-capture.tsx  # Attendance capture (staff)
-├── app.marks.tsx               # Marks (parent view)
-├── app.marks-capture.tsx       # Marks capture (staff)
+├── app.report-cards.tsx        # Report cards (parent view)
+├── app.report-cards-upload.tsx # Report-card uploads (staff)
 ├── app.discipline.tsx          # Discipline (parent view)
 ├── app.discipline-school.tsx   # Discipline (school view)
 ├── app.children.tsx            # My children (parent)

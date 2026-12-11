@@ -67,7 +67,7 @@ function SchoolAuth() {
               For teachers, principals & school admins.
             </h2>
             <p className="mt-4 text-primary-foreground/70 max-w-sm">
-              Capture marks, take roll-call, manage discipline and run your school from one place.
+              Share report cards, record attendance, manage discipline and keep parents informed.
             </p>
           </div>
         </div>

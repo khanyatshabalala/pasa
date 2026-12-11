@@ -26,9 +26,6 @@ type School = {
   application_close: string | null;
   admission_requirements: string | null;
   application_contact: string | null;
-  performance_avg: number | null;
-  performance_rank_province: number | null;
-  performance_rank_district: number | null;
   learner_count: number | null;
   fees_annual: number | null;
   districts: { name: string } | null;
@@ -67,11 +64,9 @@ export default function SchoolsScreen() {
       .select(
         "id,name,district,province,phase,school_type,city,grade_from,grade_to," +
         "application_open,application_close,admission_requirements,application_contact," +
-        "performance_avg,performance_rank_province,performance_rank_district," +
-        "learner_count,fees_annual,districts(name)"
+                "learner_count,fees_annual,districts(name)"
       )
-      .order("performance_avg", { ascending: false, nullsFirst: false })
-      .limit(100);
+            .limit(100);
     if (province)   q = q.eq("province", province);
     if (districtId) q = q.eq("district_id", districtId);
     q.then(({ data }: { data: any }) => {
@@ -148,13 +143,7 @@ export default function SchoolsScreen() {
                   style={[s.card, selected?.id === sc.id && s.cardSelected]}
                   onPress={() => setSelected(selected?.id === sc.id ? null : sc)}
                 >
-                  <View style={s.cardRow}>
-                    {sc.performance_rank_province && (
-                      <View style={[s.rankBadge, sc.performance_rank_province <= 3 && s.rankBadgeTop]}>
-                        <Text style={s.rankText}>#{sc.performance_rank_province}</Text>
-                      </View>
-                    )}
-                    <View style={{ flex: 1 }}>
+                  <View style={s.cardRow}><View style={{ flex: 1 }}>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                         <Text style={s.schoolName}>{sc.name}</Text>
                         {open && (
@@ -171,11 +160,7 @@ export default function SchoolsScreen() {
                           Grade {gradeLabel(sc.grade_from)}–{gradeLabel(sc.grade_to)} · {sc.phase}
                         </Text>
                       )}
-                    </View>
-                    {sc.performance_avg !== null && (
-                      <Text style={s.avg}>{sc.performance_avg}%</Text>
-                    )}
-                  </View>
+                    </View></View>
 
                   {/* Expanded details */}
                   {selected?.id === sc.id && (

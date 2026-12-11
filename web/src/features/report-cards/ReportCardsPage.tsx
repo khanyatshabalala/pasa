@@ -12,7 +12,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 type ReportCard = ReportCardResponse;
 
-export function MarksPage() {
+export function ReportCardsPage() {
   const { user, primaryRole } = useAuth();
   const isParent = primaryRole === "parent";
 

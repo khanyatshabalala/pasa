@@ -147,7 +147,7 @@ web/src/
 │   ├── exams/
 │   ├── learners/
 │   ├── link-requests/
-│   ├── marks/
+│   ├── report-cards/
 │   ├── notifications/
 │   ├── profile/
 │   ├── schools/
@@ -204,7 +204,6 @@ controller/ → service/ → repository/ → entity
 | ClassController | `/api/v1/schools/{id}/classes` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
 | StaffController | `/api/v1/schools/{id}/staff` | `GET`, `POST`, `POST /invite`, `PUT /{id}`, `DELETE /{id}` |
 | AttendanceController | `/api/v1/learners/{id}/attendance` | `GET`, `POST`, `PUT /{id}` |
-| MarksController | `/api/v1/learners/{id}/marks` | `GET`, `POST`, `PUT /{id}` |
 | DisciplineController | `/api/v1/learners/{id}/discipline` | `GET`, `POST`, `DELETE /{id}` |
 | NotificationController | `/api/v1/notifications` | `GET`, `GET /unread-count`, `PATCH /{id}/read`, `POST /read-all` |
 | LinkRequestController | `/api/v1/link-requests` | `GET /mine`, `POST /`, `GET /schools/{id}/link-requests`, `POST /{id}/approve`, `POST /{id}/reject` |

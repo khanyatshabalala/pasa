@@ -11,7 +11,7 @@ const parentItems = [
   { to: "/app/calendar",     title: "Calendar",      icon: CalendarDays },
   { to: "/app/alerts",       title: "Notifications", icon: Bell },
   { to: "/app/discipline",   title: "Discipline",    icon: Shield },
-  { to: "/app/marks",        title: "Report cards",  icon: BookOpen },
+  { to: "/app/report-cards",        title: "Report cards",  icon: BookOpen },
   { to: "/app/attendance",   title: "Attendance",    icon: ClipboardList },
 ];
 
@@ -23,7 +23,7 @@ const schoolBaseItems = [
   { to: "/app/classes",            title: "Classes",        icon: LayoutList },
   { to: "/app/discipline-school",  title: "Discipline",     icon: Shield },
   { to: "/app/attendance-capture", title: "Attendance",     icon: ClipboardList },
-  { to: "/app/marks-capture",      title: "Report cards",   icon: BookOpen },
+  { to: "/app/report-cards-upload",      title: "Report cards",   icon: BookOpen },
 ];
 
 const adminExtra = [
