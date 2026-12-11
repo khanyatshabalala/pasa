@@ -92,19 +92,6 @@ public class School {
     @Column(name = "application_contact")
     private String applicationContact;
 
-    // ── Performance (read-only; maintained by recalculate_school_performance) ─
-    @Column(name = "performance_avg", precision = 5, scale = 2, insertable = false, updatable = false)
-    private BigDecimal performanceAvg;
-
-    @Column(name = "performance_rank_district", insertable = false, updatable = false)
-    private Integer performanceRankDistrict;
-
-    @Column(name = "performance_rank_province", insertable = false, updatable = false)
-    private Integer performanceRankProvince;
-
-    @Column(name = "performance_rank_national", insertable = false, updatable = false)
-    private Integer performanceRankNational;
-
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private OffsetDateTime createdAt;
@@ -169,14 +156,6 @@ public class School {
     public void setAdmissionRequirements(String admissionRequirements) { this.admissionRequirements = admissionRequirements; }
     public String getApplicationContact() { return applicationContact; }
     public void setApplicationContact(String applicationContact) { this.applicationContact = applicationContact; }
-    public BigDecimal getPerformanceAvg() { return performanceAvg; }
-    public void setPerformanceAvg(BigDecimal performanceAvg) { this.performanceAvg = performanceAvg; }
-    public Integer getPerformanceRankDistrict() { return performanceRankDistrict; }
-    public void setPerformanceRankDistrict(Integer performanceRankDistrict) { this.performanceRankDistrict = performanceRankDistrict; }
-    public Integer getPerformanceRankProvince() { return performanceRankProvince; }
-    public void setPerformanceRankProvince(Integer performanceRankProvince) { this.performanceRankProvince = performanceRankProvince; }
-    public Integer getPerformanceRankNational() { return performanceRankNational; }
-    public void setPerformanceRankNational(Integer performanceRankNational) { this.performanceRankNational = performanceRankNational; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(OffsetDateTime createdAt) { this.createdAt = createdAt; }
     public OffsetDateTime getUpdatedAt() { return updatedAt; }

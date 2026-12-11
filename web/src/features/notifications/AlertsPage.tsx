@@ -11,6 +11,7 @@ import type { NotificationResponse } from "@/lib/api";
 function CategoryIcon({ category }: { category: string | null }) {
   switch (category) {
     case "calendar":   return <div className="size-9 rounded-lg bg-blue-500/15 text-blue-500 grid place-items-center shrink-0"><CalendarDays className="size-4" /></div>;
+    case "report_card":
     case "marks":      return <div className="size-9 rounded-lg bg-green-500/15 text-green-600 grid place-items-center shrink-0"><BookOpen className="size-4" /></div>;
     case "attendance": return <div className="size-9 rounded-lg bg-orange-500/15 text-orange-500 grid place-items-center shrink-0"><ClipboardList className="size-4" /></div>;
     case "discipline": return <div className="size-9 rounded-lg bg-red-500/15 text-red-500 grid place-items-center shrink-0"><Shield className="size-4" /></div>;

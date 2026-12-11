@@ -26,7 +26,7 @@ const INITIAL_MESSAGE: Message = {
   id: 'init',
   role: 'assistant',
   content:
-    "Hi! I'm the PASA Assistant. Ask me anything about school admin, marks, or how to use the app.",
+    "Hi! I'm the PASA Assistant. Ask me about school activities, report cards, attendance, or how to use the app.",
 };
 
 export default function AssistantScreen() {

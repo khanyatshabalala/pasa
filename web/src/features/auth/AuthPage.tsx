@@ -104,7 +104,7 @@ export function AuthPage() {
               Every school. <br /><span className="text-accent">Every parent.</span> One app.
             </h2>
             <p className="mt-4 text-primary-foreground/70 max-w-sm">
-              Marks, attendance, discipline and transfers — all in one place.
+              Report cards, attendance, discipline and school updates — all in one place.
             </p>
           </div>
         </div>
