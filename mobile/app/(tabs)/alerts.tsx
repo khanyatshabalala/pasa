@@ -19,7 +19,8 @@ type Notification = {
 
 const CATEGORY_COLORS: Record<string, string> = {
   calendar:   '#38bdf8',
-  marks:      '#22c55e',
+  report_card: '#22c55e',
+  marks:      '#22c55e', // Legacy report-card notifications
   attendance: '#f97316',
   discipline: '#ef4444',
   admissions: '#a855f7',
@@ -28,7 +29,8 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 const CATEGORY_ICONS: Record<string, string> = {
   calendar:   'calendar',
-  marks:      'document-text',
+  report_card: 'document-text',
+  marks:      'document-text', // Legacy report-card notifications
   attendance: 'checkmark-circle',
   discipline: 'shield',
   admissions: 'school',

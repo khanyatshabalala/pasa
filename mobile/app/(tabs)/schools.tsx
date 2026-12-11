@@ -66,7 +66,7 @@ export default function SchoolsScreen() {
         "application_open,application_close,admission_requirements,application_contact," +
                 "learner_count,fees_annual,districts(name)"
       )
-            .limit(100);
+      .limit(100);
     if (province)   q = q.eq("province", province);
     if (districtId) q = q.eq("district_id", districtId);
     q.then(({ data }: { data: any }) => {
