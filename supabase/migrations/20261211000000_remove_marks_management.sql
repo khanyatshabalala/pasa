@@ -1,6 +1,6 @@
 -- Retire individual mark capture and school-performance ranking.
 -- Report-card records and stored PDF files are intentionally preserved.
--- Dropping public.marks permanently removes the old individual mark entries.
+-- The old mark data is archived rather than deleted, with access policies removed.
 
 DROP FUNCTION IF EXISTS public.recalculate_school_performance(uuid);
 DROP INDEX IF EXISTS public.idx_schools_perf;
@@ -11,8 +11,18 @@ ALTER TABLE public.schools
   DROP COLUMN IF EXISTS performance_rank_province,
   DROP COLUMN IF EXISTS performance_rank_national;
 
-DROP TABLE IF EXISTS public.marks;
-DROP TABLE IF EXISTS public.subjects;
+ALTER TABLE IF EXISTS public.marks RENAME TO marks_legacy;
+ALTER TABLE IF EXISTS public.subjects RENAME TO subjects_legacy;
+DROP INDEX IF EXISTS public.idx_marks_learner;
+
+-- Keep archived records out of the application-facing API and Supabase client access.
+DROP POLICY IF EXISTS "Parents view child marks" ON public.marks_legacy;
+DROP POLICY IF EXISTS "Staff view school marks" ON public.marks_legacy;
+DROP POLICY IF EXISTS "Staff insert marks" ON public.marks_legacy;
+DROP POLICY IF EXISTS "Staff update marks" ON public.marks_legacy;
+DROP POLICY IF EXISTS "Anyone can view subjects" ON public.subjects_legacy;
+COMMENT ON TABLE public.marks_legacy IS 'Archived legacy mark entries; not part of the PASA application.';
+COMMENT ON TABLE public.subjects_legacy IS 'Archived legacy subject lookup; not part of the PASA application.';
 
 -- Retarget existing report-card alerts created by the retired notification category.
 UPDATE public.notifications
